@@ -1,0 +1,284 @@
+# Will Document Type Configuration
+# This is a fully configuration-driven document type definition.
+# To add a new document type, simply add a new YAML file following this pattern.
+
+id: will
+name: Last Will and Testament
+description: Create a legally structured will document
+version: "1.0"
+template_file: will_template.txt
+output_format: txt
+
+# Sections group related questions
+sections:
+  - id: testator_info
+    title: Your Information
+    description: Basic information about you (the person making the will)
+    order: 1
+    questions:
+      - id: full_name
+        type: text
+        text: What is your full legal name?
+        help_text: Use the exact name as it appears on legal documents
+        required: true
+        metadata:
+          field_mapping: testator_name
+
+      - id: date_of_birth
+        type: date
+        text: What is your date of birth?
+        help_text: "Format: YYYY-MM-DD (e.g., 1985-03-15)"
+        required: true
+        metadata:
+          field_mapping: testator_dob
+
+      - id: current_address
+        type: text
+        text: What is your current address?
+        help_text: Include street, city, state, and zip code
+        required: true
+        metadata:
+          field_mapping: testator_address
+
+      - id: marital_status
+        type: multiple_choice
+        text: What is your current marital status?
+        required: true
+        options:
+          - "never_married"
+          - "married"
+          - "divorced"
+          - "widowed"
+        metadata:
+          field_mapping: marital_status
+
+      - id: spouse_name
+        type: text
+        text: What is your spouse's full name?
+        help_text: Enter the full legal name
+        required: false
+        dependencies:
+          - question_id: marital_status
+            operator: equals
+            value: "married"
+        metadata:
+          field_mapping: spouse_name
+
+  - id: family_info
+    title: Family Information
+    description: Information about your family members
+    order: 2
+    questions:
+      - id: has_children
+        type: yes_no
+        text: Do you have any children?
+        required: true
+        metadata:
+          field_mapping: has_children
+
+      - id: children_count
+        type: numeric
+        text: How many children do you have?
+        required: true
+        dependencies:
+          - question_id: has_children
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: children_count
+
+      - id: children_names
+        type: text
+        text: Please list the names of all your children (one per line or comma-separated)
+        required: true
+        dependencies:
+          - question_id: has_children
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: children_names
+
+  - id: assets_info
+    title: Assets and Liabilities
+    description: Information about what you own
+    order: 3
+    questions:
+      - id: has_significant_assets
+        type: yes_no
+        text: Do you have significant assets to distribute?
+        help_text: "Significant means valuable property, bank accounts, investments, or real estate"
+        required: true
+        metadata:
+          field_mapping: has_assets
+
+      - id: asset_description
+        type: text
+        text: Please describe your main assets
+        help_text: "Example: House worth $500,000, savings account with $100,000, vehicle worth $30,000"
+        required: true
+        dependencies:
+          - question_id: has_significant_assets
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: asset_description
+
+      - id: outstanding_debts
+        type: yes_no
+        text: Do you have outstanding debts or liabilities?
+        required: true
+        metadata:
+          field_mapping: has_debts
+
+      - id: debts_description
+        type: text
+        text: Please describe your outstanding debts
+        help_text: "Example: Mortgage of $200,000, car loan of $20,000"
+        required: true
+        dependencies:
+          - question_id: outstanding_debts
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: debts_description
+
+  - id: asset_distribution
+    title: How to Distribute Your Assets
+    description: How you want your property distributed
+    order: 4
+    questions:
+      - id: primary_beneficiary
+        type: text
+        text: Who should be your primary beneficiary (main heir)?
+        help_text: Usually a spouse or child. For details on who receives what, we'll ask next.
+        required: true
+        metadata:
+          field_mapping: primary_beneficiary
+
+      - id: distribution_method
+        type: multiple_choice
+        text: How should your assets be distributed?
+        required: true
+        options:
+          - "equal_among_children"
+          - "specific_amounts"
+          - "per_stirpes"
+          - "other_arrangement"
+        help_text: "equal_among_children: divide equally | per_stirpes: descendants inherit parents' share if parent deceased"
+        metadata:
+          field_mapping: distribution_method
+
+      - id: distribution_details
+        type: text
+        text: Please provide specific details about asset distribution
+        help_text: "Example: 50% to spouse, 25% to each child, or specific items to specific people"
+        required: true
+        dependencies:
+          - question_id: distribution_method
+            operator: in
+            value:
+              - "specific_amounts"
+              - "other_arrangement"
+        metadata:
+          field_mapping: distribution_details
+
+  - id: executor_guardian
+    title: Executor and Guardian
+    description: Who will manage your estate and care for minors
+    order: 5
+    questions:
+      - id: executor_name
+        type: text
+        text: Who will be your executor (handle your estate)?
+        help_text: Usually a trusted family member or a professional (banker, lawyer, etc.)
+        required: true
+        metadata:
+          field_mapping: executor_name
+
+      - id: executor_contact
+        type: text
+        text: What is the executor's contact information?
+        help_text: Email address or phone number
+        required: false
+        metadata:
+          field_mapping: executor_contact
+
+      - id: has_minor_children
+        type: yes_no
+        text: Do you have any children under 18?
+        required: true
+        metadata:
+          field_mapping: has_minor_children
+
+      - id: guardian_name
+        type: text
+        text: Who should be the guardian of your minor children?
+        help_text: Should be someone you trust to raise them if both parents pass away
+        required: true
+        dependencies:
+          - question_id: has_minor_children
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: guardian_name
+
+  - id: special_requests
+    title: Special Instructions
+    description: Any special wishes or instructions
+    order: 6
+    questions:
+      - id: funeral_wishes
+        type: text
+        text: Do you have any specific funeral or burial wishes?
+        help_text: "Example: burial, cremation, specific location, etc."
+        required: false
+        metadata:
+          field_mapping: funeral_wishes
+
+      - id: charity_donations
+        type: yes_no
+        text: Would you like to leave any donations to charity?
+        required: false
+        metadata:
+          field_mapping: charity_donations
+
+      - id: charity_details
+        type: text
+        text: Please specify which charities and amounts
+        help_text: "$10,000 to Red Cross, 5% of estate to local food bank, etc."
+        required: false
+        dependencies:
+          - question_id: charity_donations
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: charity_details
+
+      - id: personal_items
+        type: text
+        text: Are there specific personal items you want to give to specific people?
+        help_text: "Example: Grandmother's ring to Sarah, watch collection to James"
+        required: false
+        metadata:
+          field_mapping: personal_items
+
+  - id: confirmation
+    title: Review and Confirmation
+    description: Final confirmation of information
+    order: 7
+    questions:
+      - id: legally_competent
+        type: yes_no
+        text: "Confirmation: Are you of sound mind and not under any duress in making this will?"
+        help_text: Legal requirement - you must be mentally competent and acting of your own free will
+        required: true
+        metadata:
+          field_mapping: confirmation_competent
+
+      - id: not_seeking_legal_advice
+        type: yes_no
+        text: "Confirmation: Do you understand this system generates documents based on your input and is not legal advice?"
+        help_text: You should review the generated document with a lawyer
+        required: true
+        metadata:
+          field_mapping: confirmation_not_legal_advice

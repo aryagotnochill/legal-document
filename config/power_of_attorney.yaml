@@ -1,0 +1,359 @@
+# Example: Power of Attorney Document Type
+
+## This demonstrates how to add a second document type in just 10 minutes
+## No core code changes - just configuration!
+
+id: power_of_attorney
+name: Power of Attorney
+description: Grant power of attorney to someone you trust to act on your behalf
+version: "1.0"
+template_file: poa_template.txt
+output_format: txt
+
+sections:
+  - id: principal_info
+    title: Your Information (Principal)
+    description: Information about you - the person granting power
+    order: 1
+    questions:
+      - id: principal_full_name
+        type: text
+        text: What is your full legal name?
+        help_text: Use the exact name as it appears on your ID
+        required: true
+        metadata:
+          field_mapping: principal_name
+
+      - id: principal_address
+        type: text
+        text: What is your current address?
+        help_text: Where you primarily reside
+        required: true
+        metadata:
+          field_mapping: principal_address
+
+      - id: principal_date_of_birth
+        type: date
+        text: What is your date of birth?
+        help_text: "Format: YYYY-MM-DD (e.g., 1980-05-15)"
+        required: true
+        metadata:
+          field_mapping: principal_dob
+
+      - id: principal_contact
+        type: text
+        text: What is the best phone number to reach you?
+        required: false
+        metadata:
+          field_mapping: principal_phone
+
+  - id: agent_info
+    title: Agent Information (Attorney-in-Fact)
+    description: Who will have power of attorney on your behalf?
+    order: 2
+    questions:
+      - id: agent_full_name
+        type: text
+        text: What is the agent's full legal name?
+        help_text: The person you trust to act for you
+        required: true
+        metadata:
+          field_mapping: agent_name
+
+      - id: agent_relationship
+        type: text
+        text: What is your relationship to this person?
+        help_text: "Example: spouse, adult child, sibling, trusted friend"
+        required: true
+        metadata:
+          field_mapping: agent_relationship
+
+      - id: agent_address
+        type: text
+        text: What is the agent's address?
+        required: true
+        metadata:
+          field_mapping: agent_address
+
+      - id: agent_phone
+        type: text
+        text: What is the agent's phone number?
+        required: false
+        metadata:
+          field_mapping: agent_phone
+
+      - id: agent_email
+        type: text
+        text: What is the agent's email address?
+        required: false
+        metadata:
+          field_mapping: agent_email
+
+      - id: alternate_agent
+        type: yes_no
+        text: Do you want to name an alternate agent (in case the primary cannot serve)?
+        required: false
+        metadata:
+          field_mapping: has_alternate_agent
+
+      - id: alternate_agent_name
+        type: text
+        text: What is the alternate agent's full name?
+        required: false
+        dependencies:
+          - question_id: alternate_agent
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: alternate_agent_name
+
+  - id: powers_scope
+    title: Powers to Grant
+    description: What authority should the agent have?
+    order: 3
+    questions:
+      - id: power_type
+        type: multiple_choice
+        text: What type of power of attorney do you want?
+        required: true
+        options:
+          - "general"
+          - "limited"
+          - "healthcare"
+          - "financial"
+        help_text: "general: broad powers | limited: specific purposes | healthcare: medical decisions | financial: money/property"
+        metadata:
+          field_mapping: poa_type
+
+      - id: limited_scope
+        type: text
+        text: Describe the specific powers for this limited power of attorney
+        help_text: "Example: authority to sell my house at 123 Main St, manage my investment accounts, sign business contracts"
+        required: true
+        dependencies:
+          - question_id: power_type
+            operator: equals
+            value: "limited"
+        metadata:
+          field_mapping: limited_scope
+
+      - id: healthcare_scope
+        type: multi_select
+        text: What healthcare decisions can the agent make? (select all that apply)
+        options:
+          - "treatment_decisions"
+          - "hospital_selection"
+          - "medical_records_access"
+          - "medication_approval"
+          - "end_of_life_decisions"
+        required: true
+        dependencies:
+          - question_id: power_type
+            operator: equals
+            value: "healthcare"
+        metadata:
+          field_mapping: healthcare_powers
+
+      - id: financial_scope
+        type: multi_select
+        text: What financial powers can the agent have? (select all that apply)
+        options:
+          - "banking_transactions"
+          - "investment_management"
+          - "real_estate_transactions"
+          - "tax_return_filing"
+          - "insurance_management"
+          - "debt_payment"
+        required: true
+        dependencies:
+          - question_id: power_type
+            operator: in
+            value:
+              - "general"
+              - "financial"
+        metadata:
+          field_mapping: financial_powers
+
+  - id: power_duration
+    title: Duration of Power
+    description: How long should this power last?
+    order: 4
+    questions:
+      - id: power_duration_type
+        type: multiple_choice
+        text: When should this power take effect?
+        required: true
+        options:
+          - "immediate"
+          - "upon_incapacity"
+          - "specific_date"
+        help_text: "immediate: now | upon_incapacity: only if you can't decide | specific_date: on a date you choose"
+        metadata:
+          field_mapping: duration_type
+
+      - id: specific_effective_date
+        type: date
+        text: When should the power become effective?
+        required: true
+        dependencies:
+          - question_id: power_duration_type
+            operator: equals
+            value: "specific_date"
+        metadata:
+          field_mapping: effective_date
+
+      - id: power_end_type
+        type: multiple_choice
+        text: When should this power end?
+        required: true
+        options:
+          - "upon_my_death"
+          - "upon_revocation"
+          - "specific_date"
+          - "ongoing_durable"
+        help_text: "upon_my_death: ends when you die | ongoing_durable: survives incapacity, ends only on death"
+        metadata:
+          field_mapping: end_type
+
+      - id: power_end_date
+        type: date
+        text: What is the end date?
+        required: true
+        dependencies:
+          - question_id: power_end_type
+            operator: equals
+            value: "specific_date"
+        metadata:
+          field_mapping: end_date
+
+      - id: springing_clause
+        type: yes_no
+        text: Should the power only activate if you become incapacitated? (Springing POA)
+        required: false
+        dependencies:
+          - question_id: power_duration_type
+            operator: equals
+            value: "upon_incapacity"
+        metadata:
+          field_mapping: use_springing
+
+  - id: special_instructions
+    title: Special Instructions
+    description: Any restrictions or special provisions?
+    order: 5
+    questions:
+      - id: restrictions
+        type: text
+        text: Are there any restrictions on the agent's authority?
+        help_text: "Example: Agent cannot sell my house without consent, cannot gift more than $5,000"
+        required: false
+        metadata:
+          field_mapping: restrictions
+
+      - id: compensation
+        type: yes_no
+        text: Should the agent be compensated for their work?
+        required: false
+        metadata:
+          field_mapping: has_compensation
+
+      - id: compensation_details
+        type: text
+        text: What compensation should the agent receive?
+        help_text: "Example: $500 per month, reasonable hourly rate of $50/hour, 1% of assets managed"
+        required: false
+        dependencies:
+          - question_id: compensation
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: compensation_amount
+
+      - id: bond_required
+        type: yes_no
+        text: Should the agent be required to post a bond?
+        help_text: A bond is a guarantee of faithful performance; costly but provides protection
+        required: false
+        metadata:
+          field_mapping: require_bond
+
+      - id: accounting_reports
+        type: yes_no
+        text: Should the agent be required to provide regular accounting reports?
+        required: false
+        metadata:
+          field_mapping: require_accounting
+
+  - id: notarization
+    title: Execution and Notarization
+    description: How this document should be executed
+    order: 6
+    questions:
+      - id: notarization_required
+        type: yes_no
+        text: Do you want this document notarized?
+        help_text: Notarization adds legal weight and may be required by some institutions
+        required: true
+        metadata:
+          field_mapping: notarize_document
+
+      - id: witnesses_required
+        type: yes_no
+        text: Should there be witnesses to your signature?
+        help_text: Witnesses provide additional evidence of your intent and capacity
+        required: false
+        metadata:
+          field_mapping: have_witnesses
+
+      - id: witness_count
+        type: numeric
+        text: How many witnesses do you want?
+        required: false
+        dependencies:
+          - question_id: witnesses_required
+            operator: equals
+            value: true
+        metadata:
+          field_mapping: witness_count
+
+  - id: confirmation
+    title: Final Confirmation
+    description: Confirm your understanding and intent
+    order: 7
+    questions:
+      - id: understand_scope
+        type: yes_no
+        text: "Do you understand the scope of authority you're granting?"
+        required: true
+        metadata:
+          field_mapping: confirm_scope
+
+      - id: understand_liability
+        type: yes_no
+        text: "Do you understand the agent can be liable for misuse of power?"
+        required: true
+        metadata:
+          field_mapping: confirm_liability
+
+      - id: agent_agreed
+        type: yes_no
+        text: "Has the agent agreed to accept this responsibility?"
+        required: true
+        metadata:
+          field_mapping: agent_consented
+
+      - id: of_sound_mind
+        type: yes_no
+        text: "Are you of sound mind and executing this freely?"
+        help_text: Legal requirement - must be competent and not under duress
+        required: true
+        metadata:
+          field_mapping: confirm_capacity
+
+      - id: not_legal_advice
+        type: yes_no
+        text: "Do you understand this generated document is not legal advice?"
+        help_text: Please review with a lawyer in your state
+        required: true
+        metadata:
+          field_mapping: confirm_not_advice

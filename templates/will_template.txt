@@ -1,0 +1,142 @@
+LAST WILL AND TESTAMENT
+
+I, {{full_name}}, a resident of {{current_address}}, being of sound mind and under no duress, do hereby make, publish, and declare this to be my Last Will and Testament, hereby revoking and annulling all former Wills and Codicils by me at any time made.
+
+ARTICLE I - FAMILY STATUS
+
+I declare that I am {{marital_status}}.
+
+{{#if spouse_name}}
+My spouse is {{spouse_name}}.
+{{/if}}
+
+{{#if has_children}}
+I have {{children_count}} child/children, namely: {{children_names}}.
+{{/if}}
+
+ARTICLE II - EXECUTOR
+
+I hereby nominate, constitute, and appoint {{executor_name}} to be the Executor of this my Will. {{#if executor_contact}}Contact: {{executor_contact}}.{{/if}}
+
+If the named Executor is unable or unwilling to serve, I nominate and appoint a successor executor to be determined by the court.
+
+{{#if has_minor_children}}
+ARTICLE III - GUARDIAN OF MINOR CHILDREN
+
+I nominate and appoint {{guardian_name}} as guardian of my minor children. If this person is unable or unwilling to serve, I nominate and appoint successor guardians to be determined by the court.
+{{/if}}
+
+ARTICLE IV - ASSETS AND LIABILITIES
+
+I declare that my estate consists of the following assets:
+
+{{#if has_significant_assets}}
+{{asset_description}}
+{{/if}}
+
+{{#if has_debts}}
+I acknowledge the following liabilities:
+{{debts_description}}
+
+I direct my Executor to pay all just debts, funeral expenses, and expenses of administration before distributing the remainder of my estate.
+{{/if}}
+
+ARTICLE V - DISPOSITION OF PROPERTY
+
+{{#if has_significant_assets}}
+I give, devise, and bequeath all of my property, both real and personal, to be distributed as follows:
+
+Primary Beneficiary: {{primary_beneficiary}}
+
+Distribution Method: {{distribution_method}}
+
+{{#if distribution_details}}
+Specific Distribution Details:
+{{distribution_details}}
+{{/if}}
+
+Any property not specifically disposed of herein shall pass to my Primary Beneficiary, or if deceased, to such other person as my Executor shall determine.
+{{/if}}
+
+{{#if charity_donations}}
+ARTICLE VI - CHARITABLE DONATIONS
+
+I direct my Executor to make the following charitable donations:
+{{charity_details}}
+
+These donations shall be made before final distribution of the remainder of my estate.
+{{/if}}
+
+{{#if personal_items}}
+ARTICLE VII - PERSONAL ITEMS
+
+I specifically bequeath the following personal items:
+{{personal_items}}
+{{/if}}
+
+ARTICLE VIII - SPECIAL INSTRUCTIONS AND WISHES
+
+{{#if funeral_wishes}}
+Funeral and Burial Wishes:
+{{funeral_wishes}}
+{{/if}}
+
+{{#if has_minor_children}}
+All gifts to my children who are minors at the time of my death shall be held in trust until they reach the age of eighteen (18) years, at which time they shall receive their respective bequests.
+{{/if}}
+
+ARTICLE IX - POWERS OF EXECUTOR
+
+I grant to my Executor the authority to:
+1. Collect all of my assets and property
+2. Pay all debts, funeral expenses, and estate administration costs
+3. Distribute the estate as directed herein
+4. Sell real or personal property if necessary
+5. Employ attorneys and other professionals as needed
+6. Exercise all powers granted by law to personal representatives
+
+ARTICLE X - ATTESTATION
+
+In Witness Whereof, I have hereunto set my hand to this my Last Will and Testament this _____ day of ____________, 20_____.
+
+Testator: ___________________________________
+         {{full_name}}
+         Date of Birth: {{date_of_birth}}
+
+
+WITNESSES:
+
+The testator declared to us that the foregoing instrument is the testator's Last Will and Testament and asked us to sign as witnesses. The testator signed in our presence, and we hereby sign our names as witnesses in the presence of the testator and of each other.
+
+Witness 1: ________________________________
+           Print Name: _____________________
+           Address: _________________________
+
+
+Witness 2: ________________________________
+           Print Name: _____________________
+           Address: _________________________
+
+---
+
+IMPORTANT NOTICE:
+
+This will was generated based on information you provided through an interview process. This automated system:
+
+1. DOES NOT provide legal advice
+2. DOES NOT replace consultation with a qualified attorney
+3. CANNOT account for complexities specific to your jurisdiction
+4. SHOULD be reviewed by a licensed attorney before execution
+5. IS NOT a substitute for professional legal services
+
+You should consult with a lawyer to ensure this document meets your needs and complies with all applicable laws in your state. Different states have different requirements for valid wills, and this document may not satisfy all of them.
+
+The company providing this service specifically disclaims:
+- Any liability for the accuracy or completeness of this document
+- Any liability for tax consequences
+- Any liability for failure to meet specific state requirements
+- Any liability for disputes or challenges to the will
+
+GENERATED BY: Automated Legal Document System
+GENERATED ON: {{generated_date}}
+SESSION ID: {{session_id}}

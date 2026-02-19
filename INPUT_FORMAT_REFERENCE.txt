@@ -1,0 +1,82 @@
+"""
+SIMPLIFIED INPUT FORMAT REFERENCE
+==================================
+
+For all questions, use SIMPLE STRING VALUES ONLY:
+
+1. YES/NO QUESTIONS
+   ✅ Correct:
+      'has_children': 'yes'
+      'has_children': 'no'
+   ✅ Also works (case-insensitive):
+      'has_children': 'YES'
+      'has_children': 'No'
+   ❌ WRONG - will be rejected:
+      'has_children': True          # Boolean - wrong type
+      'has_children': 'y'           # Only 'yes' accepted
+      'has_children': 'true'        # Only 'no' accepted
+      'has_children': '1'           # Only 'no' accepted
+
+2. MULTIPLE CHOICE QUESTIONS
+   ✅ Correct - use EXACT config values:
+      'marital_status': 'married'
+      'marital_status': 'never_married'
+      'marital_status': 'divorced'
+      'marital_status': 'widowed'
+      'distribution_method': 'equal_among_children'
+      'distribution_method': 'specific_amounts'
+      'distribution_method': 'per_stirpes'
+   ❌ WRONG - will be rejected:
+      'marital_status': 'single'           # Not in options
+      'distribution_method': 'equal'       # Not exact value
+      'distribution_method': 'EQUAL_AMONG_CHILDREN'  # Wrong case
+
+3. TEXT QUESTIONS
+   ✅ Any text string:
+      'full_name': 'John Doe'
+      'asset_description': 'House worth $400,000'
+
+4. NUMERIC QUESTIONS
+   ✅ String numbers:
+      'children_count': '3'
+      'children_count': '1'
+   ✅ Also accepts:
+      'children_count': 3          # Will convert to string
+
+5. DATE QUESTIONS
+   ✅ Date strings:
+      'date_of_birth': '1980-06-20'
+
+EXAMPLE - Complete Will with simplified format:
+==============================================
+from src.core.application import LegalDocumentSystem
+
+system = LegalDocumentSystem()
+session_id = system.start_conversation('will', 'user123')
+
+answers = {
+    'full_name': 'John Doe',
+    'date_of_birth': '1980-03-15',
+    'current_address': '123 Main St',
+    'marital_status': 'married',        # ← Exact value only
+    'spouse_name': 'Jane Doe',
+    'has_children': 'yes',              # ← Only 'yes' or 'no'
+    'children_count': '2',
+    'children_names': 'Alice, Bob',
+    'has_significant_assets': 'yes',    # ← Only 'yes' or 'no'
+    'asset_description': 'House $500k',
+    'outstanding_debts': 'no',          # ← Only 'yes' or 'no'
+    'primary_beneficiary': 'Jane Doe',
+    'distribution_method': 'equal_among_children',  # ← Exact value only
+    'executor_name': 'Jane Doe',
+    'has_minor_children': 'no',         # ← Only 'yes' or 'no'
+    'legally_competent': 'yes',         # ← Only 'yes' or 'no'
+    'not_seeking_legal_advice': 'yes',  # ← Only 'yes' or 'no'
+}
+
+for q_id, answer in answers.items():
+    system.submit_answer(session_id, q_id, answer)
+
+document = system.generate_document(session_id)
+print(document.content)
+"""

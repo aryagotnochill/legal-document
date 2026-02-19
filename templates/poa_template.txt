@@ -1,0 +1,228 @@
+POWER OF ATTORNEY
+
+STATE OF [STATE]
+
+KNOW ALL MEN AND WOMEN BY THESE PRESENTS, that I, {{principal_full_name}}, a resident of {{principal_address}}, being of sound mind, memory, and understanding, do hereby make, constitute, and appoint:
+
+{{agent_full_name}}, of {{agent_address}}
+
+as my true and lawful Attorney-in-Fact (hereinafter called "Agent"), for me and in my name, place and stead, and for my use and benefit.
+
+{{#if alternate_agent_name}}
+With full power of substitution, so that if {{agent_full_name}} shall fail, refuse, or be unable or unwilling to act, then I appoint {{alternate_agent_name}} as my successor Agent, with like power and authority.
+{{/if}}
+
+AGENT INFORMATION:
+- Full Name: {{agent_full_name}}
+- Relationship: {{agent_relationship}}
+- Address: {{agent_address}}
+{{#if agent_phone}}
+- Phone: {{agent_phone}}
+{{/if}}
+{{#if agent_email}}
+- Email: {{agent_email}}
+{{/if}}
+
+GRANT OF AUTHORITY:
+
+I hereby grant to my Agent, the full power and authority to do and perform all and every act and thing whatsoever, requisite, proper and necessary to be done in and about the premises, as fully to all intents and purposes as I might or could do if I were personally present.
+
+POWERS GRANTED:
+
+{{#if poa_type}}
+Type of Power of Attorney: {{poa_type}}
+{{/if}}
+
+{{#if poa_type equals "limited"}}
+Limited Powers:
+{{limited_scope}}
+
+The Agent's authority is LIMITED to the above stated purposes only.
+{{/if}}
+
+{{#if poa_type in ["general", "financial"]}}
+FINANCIAL POWERS:
+My Agent shall have the authority to:
+{{#for financial_powers}}
+- {{financial_powers}}
+{{/for}}
+
+Including but not limited to:
+- Making deposits and withdrawals from bank accounts
+- Buying and selling securities
+- Managing my investment accounts
+- Buying, selling, leasing, and mortgaging real estate
+- Filing and paying taxes
+- Paying my bills and debts
+- Making gifts
+- Entering into contracts
+{{/if}}
+
+{{#if poa_type equals "healthcare"}}
+HEALTHCARE POWERS:
+My Agent is authorized to:
+{{#for healthcare_powers}}
+- {{healthcare_powers}}
+{{/for}}
+
+This includes the authority to:
+- Consult with healthcare providers
+- Access my medical records
+- Make medical decisions
+- Authorize medical treatment
+- Choose hospitals and facilities
+{{#if healthcare_powers includes "end_of_life_decisions"}}
+- Make end-of-life decisions consistent with my wishes
+{{/if}}
+{{/if}}
+
+DURATION OF POWER:
+
+This Power of Attorney shall be effective {{duration_type}}.
+
+{{#if duration_type equals "immediate"}}
+This power is effective immediately.
+{{/if}}
+
+{{#if duration_type equals "upon_incapacity"}}
+This Springing Power of Attorney shall become effective only upon written determination that I am incapacitated and unable to manage my affairs, as certified by a physician.
+{{/if}}
+
+{{#if duration_type equals "specific_date"}}
+This power becomes effective on {{effective_date}}.
+{{/if}}
+
+Termination: {{end_type}}
+{{#if end_type equals "specific_date"}}
+End Date: {{end_date}}
+{{/if}}
+
+{{#if use_springing}}
+SPRINGING POWER OF ATTORNEY:
+This power springs into effect only upon my incapacity. My incapacity shall be determined by written certification from one licensed physician.
+{{/if}}
+
+SPECIAL PROVISIONS:
+
+{{#if restrictions}}
+RESTRICTIONS ON AUTHORITY:
+The following restrictions apply to the Agent's authority:
+{{restrictions}}
+{{/if}}
+
+{{#if has_compensation}}
+COMPENSATION:
+My Agent shall be entitled to:
+{{compensation_amount}}
+{{/if}}
+
+{{#if require_bond}}
+BOND REQUIREMENT:
+The Agent is required to post a bond as guarantee of faithful performance.
+{{/if}}
+
+{{#if require_accounting}}
+ACCOUNTING REQUIREMENT:
+The Agent shall provide me (or my legal representative) with accounting reports upon request, including all transactions and disbursements made on my behalf.
+{{/if}}
+
+ACKNOWLEDGMENT BY AGENT:
+
+I, {{agent_full_name}}, acknowledge that I have been designated as Agent under this Power of Attorney and agree to accept this appointment. I understand my responsibilities and agree to:
+
+1. Act in the Principal's best interest
+2. Manage the Principal's affairs honestly and faithfully
+3. Keep proper records of all transactions
+4. Avoid conflicts of interest
+5. Comply with all applicable laws
+6. Resign if I am unable to serve
+
+I understand that I may be held liable for any breach of fiduciary duty.
+
+Agent Signature: ____________________________
+Agent Name (Printed): _________________________
+Date: _________________________________________
+
+PRINCIPAL'S ACKNOWLEDGMENT:
+
+I, {{principal_full_name}}, acknowledge that:
+
+1. I am the person named as Principal
+2. I am of sound mind and understand the nature and extent of this Power of Attorney
+3. I am granting this power of my own free will, without duress or undue influence
+4. I understand that the Agent will have broad authority over my affairs
+5. I understand the Agent may be held liable for improper use of this power
+6. Any third party relying on this Power of Attorney may do so in good faith
+
+I further understand that this Power of Attorney may be revoked by me at any time by written notice to the Agent and any affected third parties.
+
+Principal Signature: ___________________________
+Principal Name (Printed): ________________________
+Date: _________________________________________
+Date of Birth: _________________________________
+Address: __________________________________________
+
+{{#if notarize_document}}
+NOTARIZATION:
+
+[NOTARY SEAL]
+
+State of ________________
+County of _______________
+
+{{#if have_witnesses}}
+Before me, the undersigned authority, personally appeared:
+
+1. {{principal_full_name}}, the Principal
+2. {{agent_full_name}}, the Agent
+{{#if witness_count}}
+3-{{#for witness_count}}Witness{{/for}}
+{{/if}}
+
+known to me to be the Principal and Agent named in the foregoing instrument, and being duly sworn, each declared to me that:
+
+1. They executed the instrument as their free and voluntary act for the purposes therein stated
+2. The Principal is of sound mind and under no duress
+3. The Agent agreed to accept the appointment
+
+Each being duly sworn by me, each declared to me that the facts stated above are true.
+
+Given under my hand and seal this _________ day of _______________, 20____.
+
+Notary Public: _______________________________
+My Commission Expires: ________________________
+{{/if}}
+
+{{/if}}
+
+IMPORTANT NOTICE:
+
+This Power of Attorney was generated based on information you provided. 
+
+WARNING: This is not a substitute for legal advice. You should:
+
+1. Have an attorney in your state review this document
+2. Understand that laws vary significantly by state
+3. Know that some institutions may not accept this form
+4. Understand the broad powers granted to your Agent
+5. Keep the original in a safe place
+6. Inform your Agent where this document is located
+7. Consider revoking or modifying if your circumstances change
+
+STATE-SPECIFIC REQUIREMENTS:
+Different states have different requirements for valid Powers of Attorney. This document may not comply with your state's laws. Please have it reviewed by a lawyer licensed in your state.
+
+REVOCATION:
+This Power of Attorney can be revoked at any time by:
+1. Written notice to the Agent
+2. Destroying all copies
+3. Creating a new Power of Attorney
+4. Marriage/divorce may revoke (check your state law)
+
+---
+Generated by Automated Legal Document System
+Date: [Generated Date]
+Session ID: [Session ID]
+Document Type: Power of Attorney v1.0
+
+DISCLAIMER: This document is provided as-is. The generating company makes no representations regarding its legal validity or suitability. You should consult with a licensed attorney before executing this document.
